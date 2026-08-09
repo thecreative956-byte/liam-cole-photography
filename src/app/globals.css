@@ -1,0 +1,339 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme inline {
+  --font-display: "Clash Display", "Anton", sans-serif;
+  --font-body: "Inter", sans-serif;
+
+  --color-background: #0a0a0a;
+  --color-foreground: #ffffff;
+  --color-card: #111111;
+  --color-card-foreground: #ffffff;
+  --color-border: rgba(255, 255, 255, 0.1);
+  --color-muted: rgba(255, 255, 255, 0.4);
+  --color-accent: #ffffff;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-none;
+  }
+
+  html {
+    @apply scroll-smooth overflow-x-hidden;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased overflow-x-hidden cursor-none;
+  }
+
+  @media (pointer: coarse) {
+    body {
+      cursor: auto;
+    }
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-body {
+    font-family: var(--font-body);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Hero responsive headline sizing */
+  .text-hero-desktop {
+    /* Desktop: very large, edge-to-edge */
+    font-size: clamp(120px, 20vw, 260px);
+  }
+
+  @media (max-width: 767px) {
+    .text-hero-desktop {
+      /* Mobile: still large but fits */
+      font-size: clamp(72px, 24vw, 120px);
+    }
+  }
+n  /* Small utility for ensuring avatar wrapper doesn't cause overflow */
+  .hero-avatar-wrap {
+    overflow: hidden;
+  }
+}
+
+/* Preloader blob animation */
+@keyframes blob-morph {
+  0% {
+    transform: scale(0.1) translateY(0);
+    border-radius: 50%;
+  }
+  50% {
+    transform: scale(1) translateY(0);
+    border-radius: 40% 60% 70% 30% / 40% 40% 60% 60%;
+  }
+  100% {
+    transform: scale(0) translateY(-120vh);
+    border-radius: 50%;
+  }
+}
+
+.animate-blob-morph {
+  animation: blob-morph 1.2s ease-in-out forwards;
+}
+
+/* Floating ambient glow animations */
+@keyframes float-1 {
+  0%, 100% {
+    transform: scale(1) translate(0, 0);
+  }
+  25% {
+    transform: scale(1.1) translate(3%, -2%);
+  }
+  50% {
+    transform: scale(0.9) translate(-2%, 3%);
+  }
+  75% {
+    transform: scale(1.05) translate(-3%, -1%);
+  }
+}
+
+@keyframes float-2 {
+  0%, 100% {
+    transform: scale(1) translate(0, 0);
+  }
+  33% {
+    transform: scale(1.15) translate(-4%, 2%);
+  }
+  66% {
+    transform: scale(0.85) translate(3%, -3%);
+  }
+}
+
+@keyframes float-3 {
+  0%, 100% {
+    transform: scale(1) translate(0, 0);
+  }
+  20% {
+    transform: scale(1.1) translate(2%, 4%);
+  }
+  40% {
+    transform: scale(0.9) translate(-3%, -2%);
+  }
+  60% {
+    transform: scale(1.05) translate(1%, -4%);
+  }
+  80% {
+    transform: scale(0.95) translate(-2%, 1%);
+  }
+}
+
+@keyframes float-4 {
+  0%, 100% {
+    transform: scale(1) translate(0, 0);
+  }
+  50% {
+    transform: scale(1.2) translate(-5%, 3%);
+  }
+}
+
+.animate-float-1 {
+  animation: float-1 12s ease-in-out infinite alternate;
+}
+
+.animate-float-2 {
+  animation: float-2 15s ease-in-out infinite alternate;
+}
+
+.animate-float-3 {
+  animation: float-3 10s ease-in-out infinite alternate;
+}
+
+.animate-float-4 {
+  animation: float-4 8s ease-in-out infinite alternate;
+}
+
+/* Hero drifting blobs */
+@keyframes drift-1 {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  25% {
+    transform: translate(5%, -3%) scale(1.05);
+  }
+  50% {
+    transform: translate(-3%, 4%) scale(0.95);
+  }
+  75% {
+    transform: translate(-4%, -2%) scale(1.02);
+  }
+}
+
+@keyframes drift-2 {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(-4%, 3%) scale(1.1);
+  }
+  66% {
+    transform: translate(3%, -4%) scale(0.9);
+  }
+}
+
+@keyframes drift-3 {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(4%, 2%) scale(1.08);
+  }
+}
+
+@keyframes drift-4 {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  40% {
+    transform: translate(-3%, -4%) scale(1.05);
+  }
+  80% {
+    transform: translate(2%, 3%) scale(0.95);
+  }
+}
+
+.animate-drift-1 {
+  animation: drift-1 20s ease-in-out infinite;
+}
+
+.animate-drift-2 {
+  animation: drift-2 25s ease-in-out infinite;
+}
+
+.animate-drift-3 {
+  animation: drift-3 18s ease-in-out infinite;
+}
+
+.animate-drift-4 {
+  animation: drift-4 22s ease-in-out infinite;
+}
+
+/* Marquee animation */
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 25s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Text shimmer gradient animation */
+@keyframes text-shimmer {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-text-shimmer {
+  background-size: 200% 200%;
+  animation: text-shimmer 3s ease-in-out infinite;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Focus visible for accessibility */
+:focus-visible {
+  @apply outline-none ring-2 ring-white ring-offset-2 ring-offset-black;
+}
+
+/* Selection styles */
+::selection {
+  @apply bg-white text-black;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-black;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-white/20 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-white/40;
+}
+
+/* Hero heading and avatar fixes (per prompt.md) */
+#hero-heading {
+  position: relative;
+  z-index: 0;
+  font-size: clamp(100px, 22vw, 320px) !important;
+  line-height: 0.85;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.hero-avatar {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  width: clamp(140px, 12vw, 220px);
+  height: clamp(140px, 12vw, 220px);
+  border-radius: 16px;
+  overflow: hidden;
+  filter: grayscale(100%);
+  transition: filter 0.4s ease, transform 0.4s ease;
+}
+
+.hero-avatar:hover {
+  filter: grayscale(0%);
+  transform: translate(-50%, -50%) scale(1.04);
+}
+
+/* Mobile overrides */
+@media (max-width: 768px) {
+  #hero-heading {
+    font-size: clamp(72px, 26vw, 320px) !important;
+  }
+  .hero-avatar {
+    width: clamp(100px, 22vw, 160px) !important;
+    height: clamp(100px, 22vw, 160px) !important;
+  }
+  /* add extra bottom spacing for content to avoid overlap with scroll indicator */
+  .scroll-indicator-fix {
+    margin-bottom: 60px;
+  }
+}
