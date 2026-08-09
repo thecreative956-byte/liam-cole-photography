@@ -1,85 +1,196 @@
-Fix ONLY the hero section layout. Two specific problems:
+DELETE the Hero component and replace it completely with this. Read the reference carefully:
 
-## PROBLEM 1: Name doesn't fill full viewport width
+The layout is:
+- Full black screen with animated glow background
+- Name "LIAM" and "COLE" are TWO LINES, centered, each line fills ~90% of viewport width
+- The avatar image floats ON TOP of both lines combined, centered over the junction where the two lines meet
+- Bottom left: small status text. Bottom right: small location text
+- The name text is CENTERED (text-align: center, margin: 0 auto)
 
-Currently "LIAM" and "COLE" are left-aligned and only take up ~35% of the screen width. They need to fill the FULL viewport width edge-to-edge like the reference site.
+The KEY difference from before: the name container takes FULL WIDTH and the text is centered inside it. The avatar is position:absolute centered over the whole name block.
 
-Fix: Use fluid font sizing that scales with viewport width:
+Replace src/components/sections/Hero.tsx with EXACTLY this:
 
-In the hero section, find the name lines and replace their font-size with this:
+---
 
-"LIAM" and "COLE" should each be on their own line with:
-- font-size: clamp(100px, 22vw, 320px) on desktop
-- The text must span from left edge to right edge of the screen
-- font-weight: 900
-- line-height: 0.85
-- letter-spacing: -0.02em
-- color: white
-- Do NOT use Tailwind text-[X] classes for this — use inline style={{ fontSize: 'clamp(100px, 22vw, 320px)', lineHeight: '0.85', fontWeight: 900, letterSpacing: '-0.02em' }} so it actually scales with viewport
+'use client'
 
-If the text still doesn't fill edge to edge, switch approach: use CSS width: 100% on each line's container and font-size: 22vw directly. The goal is the letters touch or nearly touch both sides.
+import Image from 'next/image'
+import { useRef } from 'react'
 
-## PROBLEM 2: Avatar is NOT centered between the two name lines
+export default function Hero() {
+  const avatarRef = useRef<HTMLDivElement>(null)
 
-Currently the avatar is floating to the right, not overlapping the name. It needs to be:
-- Absolutely centered horizontally AND vertically between "LIAM" and "COLE"
-- The name container div must be: position: relative, width: 100%
-- "LIAM" = first child div, display: block
-- "COLE" = second child div, display: block  
-- Avatar wrapper = position: absolute, top: 50%, left: 50%, transform: translate(-50%, -50%), z-index: 10
-- The name text lines must have z-index: 0 and position: relative so avatar sits on top
+  return (
+    <section style={{
+      minHeight: '100vh',
+      backgroundColor: '#0a0a0a',
+      display: 'flex',
+      flexDirection: 'column',
+      justifyContent: 'space-between',
+      padding: '80px 32px 48px',
+      position: 'relative',
+      overflow: 'hidden',
+    }}>
 
-The correct structure is:
-```jsx
-<div style={{ position: 'relative', width: '100%' }}>
-  <div style={{ fontSize: 'clamp(100px, 22vw, 320px)', fontWeight: 900, lineHeight: 0.85, color: 'white' }}>
-    LIAM
-  </div>
-  {/* Avatar absolutely centered between the two lines */}
-  <div style={{
-    position: 'absolute',
-    top: '50%',
-    left: '50%',
-    transform: 'translate(-50%, -50%)',
-    zIndex: 10,
-    width: 'clamp(140px, 12vw, 220px)',
-    height: 'clamp(140px, 12vw, 220px)',
-    borderRadius: '16px',
-    overflow: 'hidden',
-    filter: 'grayscale(100%)',
-    transition: 'filter 0.4s ease, transform 0.4s ease',
-  }}
-  onMouseEnter={e => {
-    e.currentTarget.style.filter = 'grayscale(0%)'
-    e.currentTarget.style.transform = 'translate(-50%, -50%) scale(1.04)'
-  }}
-  onMouseLeave={e => {
-    e.currentTarget.style.filter = 'grayscale(100%)'
-    e.currentTarget.style.transform = 'translate(-50%, -50%) scale(1)'
-  }}
-  >
-    <Image src="/images/profile/avatar.jpg" alt="Liam Cole" fill style={{ objectFit: 'cover' }} />
-  </div>
-  <div style={{ fontSize: 'clamp(100px, 22vw, 320px)', fontWeight: 900, lineHeight: 0.85, color: 'white' }}>
-    COLE
-  </div>
-</div>
-```
+      {/* GLOW BLOBS */}
+      <div style={{ position: 'absolute', inset: 0, zIndex: 0, pointerEvents: 'none' }}>
+        <div style={{ position: 'absolute', top: '-5%', left: '-5%', width: '55vw', height: '55vw', background: 'radial-gradient(circle, rgba(255,255,255,0.09) 0%, transparent 65%)', filter: 'blur(80px)', animation: 'glow1 14s ease-in-out infinite alternate' }} />
+        <div style={{ position: 'absolute', top: '10%', right: '-10%', width: '45vw', height: '45vw', background: 'radial-gradient(circle, rgba(255,255,255,0.07) 0%, transparent 65%)', filter: 'blur(100px)', animation: 'glow2 18s ease-in-out infinite alternate' }} />
+        <div style={{ position: 'absolute', bottom: '5%', left: '20%', width: '60vw', height: '30vw', background: 'radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 65%)', filter: 'blur(120px)', animation: 'glow3 12s ease-in-out infinite alternate' }} />
+        <div style={{ position: 'absolute', top: '40%', left: '35%', width: '30vw', height: '30vw', background: 'radial-gradient(circle, rgba(255,255,255,0.06) 0%, transparent 65%)', filter: 'blur(90px)', animation: 'glow1 20s ease-in-out infinite alternate-reverse' }} />
+      </div>
 
-## PROBLEM 3: Mobile — name still overflows and avatar overlaps badly
+      {/* SPACER for navbar */}
+      <div />
 
-On mobile (below 768px), the font-size clamp must go smaller:
-- Change the clamp to: clamp(72px, 26vw, 320px) — this makes it smaller on narrow screens but still fills the width
-- Avatar on mobile: clamp(100px, 22vw, 160px) for width and height
-- Add overflow: hidden to the hero section so nothing bleeds out horizontally
+      {/* CENTER NAME BLOCK */}
+      <div style={{
+        position: 'relative',
+        zIndex: 10,
+        width: '100%',
+        textAlign: 'center',
+        lineHeight: '0.88',
+      }}>
+        {/* LIAM */}
+        <div style={{
+          fontSize: 'clamp(80px, 19vw, 280px)',
+          fontWeight: 900,
+          color: '#f0ede6',
+          letterSpacing: '-0.02em',
+          fontFamily: 'Anton, Impact, sans-serif',
+          display: 'block',
+          lineHeight: '0.88',
+        }}>
+          LIAM
+        </div>
 
-Also on mobile the "SCROLL" text and arrow are overlapping the location text — fix by adding margin-bottom: 60px to the bottom content area or moving the scroll indicator to be absolute bottom-center of the section with z-index above content.
+        {/* COLE */}
+        <div style={{
+          fontSize: 'clamp(80px, 19vw, 280px)',
+          fontWeight: 900,
+          color: '#f0ede6',
+          letterSpacing: '-0.02em',
+          fontFamily: 'Anton, Impact, sans-serif',
+          display: 'block',
+          lineHeight: '0.88',
+        }}>
+          COLE
+        </div>
 
-## DO NOT CHANGE:
-- Background (keep pure black + ambient glows)
-- Navbar
-- Bottom text (current status, location)  
-- Any other section
-- Animations
+        {/* AVATAR — absolutely centered ON TOP of both name lines */}
+        <div
+          ref={avatarRef}
+          onMouseEnter={() => {
+            if (avatarRef.current) {
+              avatarRef.current.style.filter = 'grayscale(0%)'
+              avatarRef.current.style.transform = 'translate(-50%, -50%) scale(1.05)'
+            }
+          }}
+          onMouseLeave={() => {
+            if (avatarRef.current) {
+              avatarRef.current.style.filter = 'grayscale(100%)'
+              avatarRef.current.style.transform = 'translate(-50%, -50%) scale(1)'
+            }
+          }}
+          style={{
+            position: 'absolute',
+            top: '50%',
+            left: '50%',
+            transform: 'translate(-50%, -50%)',
+            width: 'clamp(130px, 13vw, 210px)',
+            height: 'clamp(130px, 13vw, 210px)',
+            borderRadius: '18px',
+            overflow: 'hidden',
+            filter: 'grayscale(100%)',
+            transition: 'filter 0.4s ease, transform 0.4s ease',
+            zIndex: 20,
+            cursor: 'pointer',
+          }}
+        >
+          <Image
+            src="/images/profile/avatar.jpg"
+            alt="Liam Cole"
+            fill
+            style={{ objectFit: 'cover' }}
+          />
+        </div>
+      </div>
 
-Only fix the name sizing, avatar centering, and mobile overflow.
+      {/* BOTTOM ROW */}
+      <div style={{
+        position: 'relative',
+        zIndex: 10,
+        display: 'flex',
+        justifyContent: 'space-between',
+        alignItems: 'flex-end',
+        width: '100%',
+        flexWrap: 'wrap',
+        gap: '24px',
+        marginTop: '48px',
+      }}>
+        <div style={{ maxWidth: '360px' }}>
+          <p style={{ color: 'rgba(255,255,255,0.4)', fontSize: '10px', letterSpacing: '0.18em', textTransform: 'uppercase', marginBottom: '10px' }}>
+            Current Status
+          </p>
+          <p style={{ color: 'rgba(255,255,255,0.9)', fontSize: '15px', marginBottom: '10px', fontWeight: 500 }}>
+            Open for bookings — Spring 2026
+          </p>
+          <p style={{ color: 'rgba(255,255,255,0.45)', fontSize: '13px', lineHeight: 1.7 }}>
+            I'm a New York-based photographer with over 8 years capturing the world through a lens that turns ordinary moments into lasting impressions.
+          </p>
+        </div>
+
+        <div style={{ textAlign: 'right', maxWidth: '360px' }}>
+          <p style={{ color: 'rgba(255,255,255,0.4)', fontSize: '10px', letterSpacing: '0.18em', textTransform: 'uppercase', marginBottom: '10px' }}>
+            Location & Availability
+          </p>
+          <p style={{ color: 'rgba(255,255,255,0.9)', fontSize: '15px', marginBottom: '10px', fontWeight: 500 }}>
+            Based in New York. Working globally.
+          </p>
+          <p style={{ color: 'rgba(255,255,255,0.45)', fontSize: '13px', lineHeight: 1.7 }}>
+            Available for editorial, portrait & commercial work worldwide.
+          </p>
+        </div>
+      </div>
+
+    </section>
+  )
+}
+
+---
+
+Also add these to globals.css if missing:
+
+@keyframes glow1 {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(4%, 6%) scale(1.2); }
+}
+@keyframes glow2 {
+  from { transform: translate(0, 0) scale(1.1); }
+  to { transform: translate(-5%, 4%) scale(0.85); }
+}
+@keyframes glow3 {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(3%, -5%) scale(1.15); }
+}
+
+html, body { overflow-x: hidden; }
+
+---
+
+MOBILE: On screens below 640px, add this to globals.css:
+
+@media (max-width: 640px) {
+  .hero-bottom-row {
+    flex-direction: column !important;
+    text-align: left !important;
+  }
+  .hero-bottom-row > div:last-child {
+    text-align: left !important;
+  }
+}
+
+And add className="hero-bottom-row" to the bottom row div.
+
+DO NOT TOUCH any other component. Only Hero.tsx and globals.css.
