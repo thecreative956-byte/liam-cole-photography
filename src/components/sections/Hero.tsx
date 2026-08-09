@@ -1,182 +1,144 @@
-"use client";
+'use client'
 
-import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
-import AmbientGlow from "@/components/AmbientGlow";
+import Image from 'next/image'
+import { useRef } from 'react'
 
 export default function Hero() {
-  const reduceMotion = useReducedMotion();
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: reduceMotion ? 0 : 0.15,
-        delayChildren: reduceMotion ? 0 : 0.3,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { y: 60, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: {
-        duration: reduceMotion ? 0 : 0.8,
-      },
-    },
-  };
+  const avatarRef = useRef<HTMLDivElement>(null)
 
   return (
-    <section
-      className="relative min-h-screen flex items-end justify-between px-6 pb-12 md:pb-20 lg:px-12 overflow-x-hidden overflow-hidden"
-      aria-labelledby="hero-heading"
-    >
-      {/* Pure black background + drifting white radial glow blobs (no photo) */}
-      <div className="absolute inset-0 z-0 bg-black" aria-hidden="true">
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div
-            className="absolute top-1/4 left-1/4 w-[600px] h-[600px] rounded-full blur-[120px] opacity-[0.08] animate-drift-1"
-            style={{
-              background: "radial-gradient(ellipse at center, rgba(255,255,255,0.15) 0%, transparent 70%)",
-            }}
-            aria-hidden="true"
-          />
-          <div
-            className="absolute top-1/2 right-1/4 w-[500px] h-[500px] rounded-full blur-[120px] opacity-[0.06] animate-drift-2"
-            style={{
-              background: "radial-gradient(ellipse at center, rgba(255,255,255,0.12) 0%, transparent 70%)",
-            }}
-            aria-hidden="true"
-          />
-          <div
-            className="absolute bottom-1/4 left-1/2 w-[550px] h-[550px] rounded-full blur-[120px] opacity-[0.07] animate-drift-3"
-            style={{
-              background: "radial-gradient(ellipse at center, rgba(255,255,255,0.1) 0%, transparent 70%)",
-            }}
-            aria-hidden="true"
-          />
-          <div
-            className="absolute top-1/3 right-1/3 w-[450px] h-[450px] rounded-full blur-[120px] opacity-[0.05] animate-drift-4"
-            style={{
-              background: "radial-gradient(ellipse at center, rgba(255,255,255,0.1) 0%, transparent 70%)",
-            }}
-            aria-hidden="true"
+    <section style={{
+      minHeight: '100vh',
+      backgroundColor: '#0a0a0a',
+      display: 'flex',
+      flexDirection: 'column',
+      justifyContent: 'space-between',
+      padding: '80px 32px 48px',
+      position: 'relative',
+      overflow: 'hidden',
+    }}>
+
+      {/* GLOW BLOBS */}
+      <div style={{ position: 'absolute', inset: 0, zIndex: 0, pointerEvents: 'none' }}>
+        <div style={{ position: 'absolute', top: '-5%', left: '-5%', width: '55vw', height: '55vw', background: 'radial-gradient(circle, rgba(255,255,255,0.09) 0%, transparent 65%)', filter: 'blur(80px)', animation: 'glow1 14s ease-in-out infinite alternate' }} />
+        <div style={{ position: 'absolute', top: '10%', right: '-10%', width: '45vw', height: '45vw', background: 'radial-gradient(circle, rgba(255,255,255,0.07) 0%, transparent 65%)', filter: 'blur(100px)', animation: 'glow2 18s ease-in-out infinite alternate' }} />
+        <div style={{ position: 'absolute', bottom: '5%', left: '20%', width: '60vw', height: '30vw', background: 'radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 65%)', filter: 'blur(120px)', animation: 'glow3 12s ease-in-out infinite alternate' }} />
+        <div style={{ position: 'absolute', top: '40%', left: '35%', width: '30vw', height: '30vw', background: 'radial-gradient(circle, rgba(255,255,255,0.06) 0%, transparent 65%)', filter: 'blur(90px)', animation: 'glow1 20s ease-in-out infinite alternate-reverse' }} />
+      </div>
+
+      {/* SPACER for navbar */}
+      <div />
+
+      {/* CENTER NAME BLOCK */}
+      <div style={{
+        position: 'relative',
+        zIndex: 10,
+        width: '100%',
+        textAlign: 'center',
+        lineHeight: '0.88',
+      }}>
+        {/* LIAM */}
+        <div style={{
+          fontSize: 'clamp(80px, 19vw, 280px)',
+          fontWeight: 900,
+          color: '#f0ede6',
+          letterSpacing: '-0.02em',
+          fontFamily: 'Anton, Impact, sans-serif',
+          display: 'block',
+          lineHeight: '0.88',
+        }}>
+          LIAM
+        </div>
+
+        {/* COLE */}
+        <div style={{
+          fontSize: 'clamp(80px, 19vw, 280px)',
+          fontWeight: 900,
+          color: '#f0ede6',
+          letterSpacing: '-0.02em',
+          fontFamily: 'Anton, Impact, sans-serif',
+          display: 'block',
+          lineHeight: '0.88',
+        }}>
+          COLE
+        </div>
+
+        {/* AVATAR — absolutely centered ON TOP of both name lines */}
+        <div
+          ref={avatarRef}
+          onMouseEnter={() => {
+            if (avatarRef.current) {
+              avatarRef.current.style.filter = 'grayscale(0%)'
+              avatarRef.current.style.transform = 'translate(-50%, -50%) scale(1.05)'
+            }
+          }}
+          onMouseLeave={() => {
+            if (avatarRef.current) {
+              avatarRef.current.style.filter = 'grayscale(100%)'
+              avatarRef.current.style.transform = 'translate(-50%, -50%) scale(1)'
+            }
+          }}
+          style={{
+            position: 'absolute',
+            top: '50%',
+            left: '50%',
+            transform: 'translate(-50%, -50%)',
+            width: 'clamp(130px, 13vw, 210px)',
+            height: 'clamp(130px, 13vw, 210px)',
+            borderRadius: '18px',
+            overflow: 'hidden',
+            filter: 'grayscale(100%)',
+            transition: 'filter 0.4s ease, transform 0.4s ease',
+            zIndex: 20,
+            cursor: 'pointer',
+          }}
+        >
+          <Image
+            src="/images/profile/avatar.jpg"
+            alt="Liam Cole"
+            fill
+            style={{ objectFit: 'cover' }}
           />
         </div>
       </div>
 
-      {/* Ambient Glow */}
-      <AmbientGlow variant="hero" />
-
-      {/* Hero Content */}
-      <motion.div
-        className="relative z-10 w-full"
-        variants={containerVariants}
-        initial="hidden"
-        animate="visible"
-      >
-        {/* Name + Avatar wrapper */}
-        <div className="relative" style={{ width: '100%' }}>
-          <motion.h1
-            id="hero-heading"
-            className="font-display leading-none tracking-tighter text-white font-black"
-            variants={itemVariants}
-            style={{
-              fontSize: 'clamp(100px, 22vw, 320px)',
-              lineHeight: '0.85',
-              fontWeight: 900,
-              letterSpacing: '-0.02em',
-              position: 'relative',
-              zIndex: 0,
-            }}
-          >
-            <span className="block">LIAM</span>
-            <span className="block">COLE</span>
-          </motion.h1>
-
-          {/* Profile Avatar - absolute centered between the two name lines */}
-          <motion.div
-            variants={itemVariants}
-            transition={{ delay: 0.3 }}
-          >
-            <div
-              className="hero-avatar cursor-pointer"
-              style={{
-                filter: 'grayscale(100%)',
-                position: 'absolute',
-                top: '50%',
-                left: '50%',
-                transform: 'translate(-50%, -50%)',
-                zIndex: 10,
-                borderRadius: '16px',
-              }}
-              onMouseEnter={(e) => {
-                (e.currentTarget as HTMLDivElement).style.filter = 'grayscale(0%)';
-                (e.currentTarget as HTMLDivElement).style.transform = 'translate(-50%, -50%) scale(1.03)';
-              }}
-              onMouseLeave={(e) => {
-                (e.currentTarget as HTMLDivElement).style.filter = 'grayscale(100%)';
-                (e.currentTarget as HTMLDivElement).style.transform = 'translate(-50%, -50%) scale(1)';
-              }}
-            >
-              <Image
-                src="/images/profile/avatar.jpg"
-                alt="Liam Cole - Photographer"
-                fill
-                className="object-cover"
-                priority
-                sizes="(max-width: 768px) 112px, 224px"
-              />
-            </div>
-          </motion.div>
+      {/* BOTTOM ROW */}
+      <div className="hero-bottom-row" style={{
+        position: 'relative',
+        zIndex: 10,
+        display: 'flex',
+        justifyContent: 'space-between',
+        alignItems: 'flex-end',
+        width: '100%',
+        flexWrap: 'wrap',
+        gap: '24px',
+        marginTop: '48px',
+      }}>
+        <div style={{ maxWidth: '360px' }}>
+          <p style={{ color: 'rgba(255,255,255,0.4)', fontSize: '10px', letterSpacing: '0.18em', textTransform: 'uppercase', marginBottom: '10px' }}>
+            Current Status
+          </p>
+          <p style={{ color: 'rgba(255,255,255,0.9)', fontSize: '15px', marginBottom: '10px', fontWeight: 500 }}>
+            Open for bookings — Spring 2026
+          </p>
+          <p style={{ color: 'rgba(255,255,255,0.45)', fontSize: '13px', lineHeight: 1.7 }}>
+            I'm a New York-based photographer with over 8 years capturing the world through a lens that turns ordinary moments into lasting impressions.
+          </p>
         </div>
 
-        {/* Bottom Text Content */}
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-8 mt-16 md:mt-0">
-          {/* Bottom Left: Status + Bio */}
-          <motion.div className="max-w-xs" variants={itemVariants}>
-            <p className="font-body text-xs tracking-widest uppercase text-white/60 mb-2">
-              Current Status
-            </p>
-            <p className="font-body text-sm text-white/70 leading-relaxed">
-              Open for bookings — Spring 2026
-            </p>
-            <p className="font-body text-sm text-white/60 leading-relaxed mt-4">
-              I'm a New York-based photographer with over 8 years capturing the world through a lens that turns ordinary moments into lasting impressions.
-            </p>
-          </motion.div>
-
-          {/* Bottom Right: Location + Availability */}
-          <motion.div className="text-right max-w-xs" variants={itemVariants}>
-            <p className="font-body text-xs tracking-widest uppercase text-white/60 mb-2">
-              Location & Availability
-            </p>
-            <p className="font-body text-sm text-white/70 leading-relaxed">
-              Based in New York. Working globally.
-            </p>
-            <p className="font-body text-sm text-white/60 leading-relaxed mt-4">
-              Available for editorial, portrait & commercial work worldwide.
-            </p>
-          </motion.div>
+        <div style={{ textAlign: 'right', maxWidth: '360px' }}>
+          <p style={{ color: 'rgba(255,255,255,0.4)', fontSize: '10px', letterSpacing: '0.18em', textTransform: 'uppercase', marginBottom: '10px' }}>
+            Location & Availability
+          </p>
+          <p style={{ color: 'rgba(255,255,255,0.9)', fontSize: '15px', marginBottom: '10px', fontWeight: 500 }}>
+            Based in New York. Working globally.
+          </p>
+          <p style={{ color: 'rgba(255,255,255,0.45)', fontSize: '13px', lineHeight: 1.7 }}>
+            Available for editorial, portrait & commercial work worldwide.
+          </p>
         </div>
-      </motion.div>
+      </div>
 
-      {/* Scroll indicator */}
-      <motion.div
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/40 font-body text-xs tracking-widest uppercase scroll-indicator-fix"
-        initial={{ opacity: 0, y: 0 }}
-        animate={{ opacity: 1, y: [0, 10, 0] }}
-        transition={{ delay: 2, duration: 2, repeat: Infinity }}
-        aria-hidden="true"
-      >
-        <span>Scroll</span>
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M12 5v14M19 12l-7 7-7-7" />
-        </svg>
-      </motion.div>
     </section>
-  );
+  )
 }

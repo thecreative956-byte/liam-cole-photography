@@ -19,12 +19,16 @@
     @apply border-border outline-none;
   }
 
+  html, body {
+    @apply overflow-x-hidden;
+  }
+
   html {
-    @apply scroll-smooth overflow-x-hidden;
+    @apply scroll-smooth;
   }
 
   body {
-    @apply bg-background text-foreground font-body antialiased overflow-x-hidden cursor-none;
+    @apply bg-background text-foreground font-body antialiased cursor-none;
   }
 
   @media (pointer: coarse) {
@@ -155,6 +159,22 @@
 .animate-float-4 {
   animation: float-4 8s ease-in-out infinite alternate;
 }
+
+/* Glow keyframes for Hero component */
+@keyframes glow1 {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(4%, 6%) scale(1.2); }
+}
+@keyframes glow2 {
+  from { transform: translate(0, 0) scale(1.1); }
+  to { transform: translate(-5%, 4%) scale(0.85); }
+}
+@keyframes glow3 {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(3%, -5%) scale(1.15); }
+}
+
+html, body { overflow-x: hidden; }
 
 /* Hero drifting blobs */
 @keyframes drift-1 {
@@ -335,5 +355,14 @@
   /* add extra bottom spacing for content to avoid overlap with scroll indicator */
   .scroll-indicator-fix {
     margin-bottom: 60px;
+  }
+}
+@media (max-width: 640px) {
+  .hero-bottom-row {
+    flex-direction: column !important;
+    text-align: left !important;
+  }
+  .hero-bottom-row > div:last-child {
+    text-align: left !important;
   }
 }
